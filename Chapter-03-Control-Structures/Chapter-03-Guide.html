@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 03: Control Structures (C# examples)</title>
+<script>
+(function () {
+  var t = localStorage.getItem("theme");
+  if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<style>
+:root {
+  --bg: #fbfaf7; --panel: #ffffff; --text: #1f2430; --muted: #5d6675; --line: #e3e0d8; --accent: #1f6feb; --accent-soft: #e8f0fe;
+  --code-bg: #f4f2ec; --code-text: #222733; --warn: #b3261e; --warn-bg: #fdecea; --ok: #1a7f37;
+  --c: #6a737d; --k: #0b5cad; --s: #a3411a; --n: #7a3ea1; --t: #1b7a63;
+}
+[data-theme="dark"] {
+  --bg: #14161b; --panel: #1b1e25; --text: #e6e8ee; --muted: #9aa3b2; --line: #2c313c; --accent: #6ea8ff; --accent-soft: #1d2a40;
+  --code-bg: #0f1116; --code-text: #e1e4ea; --warn: #ff8a80; --warn-bg: #2b1719; --ok: #5fd68a;
+  --c: #7f8a99; --k: #7fb2ff; --s: #f0a27a; --n: #c9a0f0; --t: #6fd6b6;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+header.top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 14px; padding: 10px 20px;
+  background: var(--panel); border-bottom: 1px solid var(--line); }
+header.top h1 { font-size: 1.05rem; margin: 0; flex: 1; font-weight: 650; }
+header.top h1 small { color: var(--muted); font-weight: 400; margin-left: 8px; }
+input#q { width: 220px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: .9rem; }
+button#theme { cursor: pointer; border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 8px; padding: 7px 12px; font: inherit; font-size: .9rem; }
+button#theme:hover, button.copy:hover { border-color: var(--accent); }
+.layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); max-width: 1280px; margin: 0 auto; }
+nav.side { position: sticky; top: 57px; align-self: start; height: calc(100vh - 57px); overflow: auto; padding: 18px 12px 30px 20px; border-right: 1px solid var(--line); }
+nav.side a { display: flex; gap: 10px; padding: 6px 10px; border-radius: 8px; text-decoration: none; color: var(--text); font-size: .93rem; }
+nav.side a span { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 1.6em; }
+nav.side a:hover, nav.side a.on { background: var(--accent-soft); color: var(--accent); }
+nav.side .label { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 6px 10px; }
+main { padding: 10px 36px 80px; min-width: 0; }
+.hero { padding: 26px 0 6px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.hero h2 { font-size: 1.9rem; margin: 0 0 6px; line-height: 1.2; }
+.hero .stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 6px; }
+.chip { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 3px 12px; font-size: .85rem; font-weight: 600; }
+section.chapter { padding-top: 34px; border-top: 1px solid var(--line); margin-top: 38px; }
+section.chapter > h2 { font-size: 1.6rem; margin: 0 0 4px; }
+section.chapter > h2 .num { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); font-weight: 700; }
+.meta { color: var(--muted); margin-top: 0; }
+h3 { margin-top: 1.8em; font-size: 1.2rem; } h4 { margin: 1.6em 0 .4em; font-size: 1.02rem; color: var(--muted); }
+code { font: .88em/1.4 ui-monospace, "Cascadia Code", Consolas, monospace; background: var(--code-bg); padding: .12em .4em; border-radius: 5px; }
+.code { position: relative; margin: 14px 0; }
+.code pre { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow: auto; }
+.code pre code { background: none; padding: 0; color: var(--code-text); font-size: .86rem; line-height: 1.55; }
+button.copy { position: absolute; top: 8px; right: 8px; cursor: pointer; border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 6px; padding: 2px 9px; font-size: .75rem; opacity: 0; transition: opacity .15s; }
+.code:hover button.copy, button.copy:focus { opacity: 1; }
+.c { color: var(--c); font-style: italic; } .k { color: var(--k); font-weight: 600; } .s { color: var(--s); } .n { color: var(--n); } .t { color: var(--t); }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); margin: 12px 0; }
+table.ex { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.ex th { text-align: left; background: var(--code-bg); font-weight: 650; position: sticky; top: 0; }
+table.ex th, table.ex td { padding: 7px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.ex tr:last-child td { border-bottom: none; }
+table.ex tr:hover td { background: var(--accent-soft); }
+table.ex td:first-child { color: var(--muted); font-variant-numeric: tabular-nums; width: 3.2em; }
+section.dnc { margin-top: 26px; padding: 4px 18px 14px; border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 10px; background: var(--panel); }
+details.bad { border: 1px solid var(--line); border-radius: 10px; margin: 10px 0; background: var(--bg); }
+details.bad summary { cursor: pointer; padding: 9px 14px; font-weight: 600; }
+details.bad[open] summary { border-bottom: 1px solid var(--line); }
+details.bad > :not(summary) { margin-left: 14px; margin-right: 14px; }
+details.bad ul li code { color: var(--warn); background: var(--warn-bg); }
+hr { border: none; border-top: 1px solid var(--line); margin: 26px 0; }
+mark.hit { background: #ffe58a; color: #000; border-radius: 3px; }
+tr.hidden { display: none; }
+footer { color: var(--muted); font-size: .85rem; margin-top: 60px; border-top: 1px solid var(--line); padding-top: 14px; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } nav.side { display: none; } main { padding: 10px 18px 60px; } input#q { width: 120px; } }
+@media print { header.top, nav.side, button.copy { display: none; } .layout { display: block; } details.bad { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Chapter 03<small>Control Structures</small></h1>
+  <input id="q" type="search" placeholder="Filter examples..." aria-label="Filter examples">
+  <button id="theme" type="button" aria-label="Switch between light and dark mode">Dark mode</button>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Chapters">
+    
+<a href="#top-intro"><span>&#9679;</span>Overview</a><a href="#dnc"><span>&#9679;</span>Does not compile</a><div class="label">More</div><a href="../Chapter-Examples-Guide.html"><span>&#8599;</span>All chapters</a>
+  </nav>
+  <main>
+    <div class="hero" id="top-intro"><h2><span class="num" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)">Chapter 03</span>Control Structures</h2><div><em>Keep Thinking Outside the Box: C#</em></div><div class="stats"><span class="chip">36 runnable examples</span><span class="chip">Light and dark</span></div></div>
+<p>Runnable examples from Chapter 03 of <em>Keep Thinking Outside the Box: C#</em>. Each file in <code>Examples</code> is one code listing from the chapter.</p>
+<h3>Run them</h3>
+<p><strong>Visual Studio:</strong> open <code>Chapter03.csproj</code>, press F5, and type an example number.</p>
+<p><strong>Terminal:</strong></p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>dotnet run              # shows the menu
+dotnet run -- 07        # runs Example 07 directly</code></pre></div>
+<h3>About these files</h3>
+<ul><li>Code is the book's code. Where something had to be added to make it run (a variable, a class, a <code>try</code> block, a <code>Main</code>), the file says so in a <code>// Note:</code> or <code>// Setup so this snippet can run on its own:</code> comment.</li><li>A few snippets only define classes. They are marked <em>definitions only</em>; where possible a short <code>Main</code> was added to use them.</li><li>Examples that show a common mistake and crash at run time do so on purpose. The menu reports the error and carries on.</li><li>Mistakes that do not even compile are listed in <code>Does-Not-Compile.md</code> instead of <code>Examples</code>.</li><li><code>/* Output shown in the book: ... */</code> at the bottom of a file is what the book prints for that listing.</li></ul>
+<h3>Examples</h3>
+<div class="tablewrap"><table class="ex"><thead><tr><th>#</th><th>Section</th><th>File</th><th></th></tr></thead><tbody><tr><td>01</td><td>If &amp; Else Statements</td><td><a href="Examples/Example-01-If-Else-Statements.cs">Example-01-If-Else-Statements.cs</a></td><td></td></tr><tr><td>02</td><td>If &amp; Else Statements</td><td><a href="Examples/Example-02-If-Else-Statements.cs">Example-02-If-Else-Statements.cs</a></td><td></td></tr><tr><td>03</td><td>Nested if Statements</td><td><a href="Examples/Example-03-Nested-if-Statements.cs">Example-03-Nested-if-Statements.cs</a></td><td></td></tr><tr><td>04</td><td>Nested if Statements</td><td><a href="Examples/Example-04-Nested-if-Statements.cs">Example-04-Nested-if-Statements.cs</a></td><td></td></tr><tr><td>05</td><td>for Loop</td><td><a href="Examples/Example-05-for-Loop.cs">Example-05-for-Loop.cs</a></td><td></td></tr><tr><td>06</td><td>for Loop</td><td><a href="Examples/Example-06-for-Loop.cs">Example-06-for-Loop.cs</a></td><td></td></tr><tr><td>07</td><td>Nested Loops</td><td><a href="Examples/Example-07-Nested-Loops.cs">Example-07-Nested-Loops.cs</a></td><td></td></tr><tr><td>08</td><td>Nested Loops</td><td><a href="Examples/Example-08-Nested-Loops.cs">Example-08-Nested-Loops.cs</a></td><td></td></tr><tr><td>09</td><td>while Loop</td><td><a href="Examples/Example-09-while-Loop.cs">Example-09-while-Loop.cs</a></td><td></td></tr><tr><td>10</td><td>The do-while Loop</td><td><a href="Examples/Example-10-The-do-while-Loop.cs">Example-10-The-do-while-Loop.cs</a></td><td></td></tr><tr><td>11</td><td>The switch-case Statement</td><td><a href="Examples/Example-11-The-switch-case-Statement.cs">Example-11-The-switch-case-Statement.cs</a></td><td></td></tr><tr><td>12</td><td>Break Statement</td><td><a href="Examples/Example-12-Break-Statement.cs">Example-12-Break-Statement.cs</a></td><td></td></tr><tr><td>13</td><td>Continue Statement</td><td><a href="Examples/Example-13-Continue-Statement.cs">Example-13-Continue-Statement.cs</a></td><td></td></tr><tr><td>14</td><td>Continue Statement</td><td><a href="Examples/Example-14-Continue-Statement.cs">Example-14-Continue-Statement.cs</a></td><td></td></tr><tr><td>15</td><td>Common Mistakes with if and else Statements</td><td><a href="Examples/Example-15-Common-Mistakes-with-if-and-else-Statements.cs">Example-15-Common-Mistakes-with-if-and-else-Statements.cs</a></td><td></td></tr><tr><td>16</td><td>Common Mistakes with if and else Statements</td><td><a href="Examples/Example-16-Common-Mistakes-with-if-and-else-Statements.cs">Example-16-Common-Mistakes-with-if-and-else-Statements.cs</a></td><td></td></tr><tr><td>17</td><td>Common Mistakes with if and else Statements</td><td><a href="Examples/Example-17-Common-Mistakes-with-if-and-else-Statements.cs">Example-17-Common-Mistakes-with-if-and-else-Statements.cs</a></td><td></td></tr><tr><td>18</td><td>Common Mistakes with if and else Statements</td><td><a href="Examples/Example-18-Common-Mistakes-with-if-and-else-Statements.cs">Example-18-Common-Mistakes-with-if-and-else-Statements.cs</a></td><td></td></tr><tr><td>19</td><td>Common Mistakes with if and else Statements</td><td><a href="Examples/Example-19-Common-Mistakes-with-if-and-else-Statements.cs">Example-19-Common-Mistakes-with-if-and-else-Statements.cs</a></td><td></td></tr><tr><td>20</td><td>Common Mistakes with if and else Statements</td><td><a href="Examples/Example-20-Common-Mistakes-with-if-and-else-Statements.cs">Example-20-Common-Mistakes-with-if-and-else-Statements.cs</a></td><td></td></tr><tr><td>21</td><td>Common Mistakes with if and else Statements</td><td><a href="Examples/Example-21-Common-Mistakes-with-if-and-else-Statements.cs">Example-21-Common-Mistakes-with-if-and-else-Statements.cs</a></td><td></td></tr><tr><td>22</td><td>Common Mistakes With Nested if Statements</td><td><a href="Examples/Example-22-Common-Mistakes-With-Nested-if-Statements.cs">Example-22-Common-Mistakes-With-Nested-if-Statements.cs</a></td><td></td></tr><tr><td>23</td><td>Common Mistakes With Nested if Statements</td><td><a href="Examples/Example-23-Common-Mistakes-With-Nested-if-Statements.cs">Example-23-Common-Mistakes-With-Nested-if-Statements.cs</a></td><td></td></tr><tr><td>24</td><td>Common Mistakes With Nested if Statements</td><td><a href="Examples/Example-24-Common-Mistakes-With-Nested-if-Statements.cs">Example-24-Common-Mistakes-With-Nested-if-Statements.cs</a></td><td></td></tr><tr><td>25</td><td>Common Mistakes With Nested if Statements</td><td><a href="Examples/Example-25-Common-Mistakes-With-Nested-if-Statements.cs">Example-25-Common-Mistakes-With-Nested-if-Statements.cs</a></td><td></td></tr><tr><td>26</td><td>Common Mistakes With Nested if Statements</td><td><a href="Examples/Example-26-Common-Mistakes-With-Nested-if-Statements.cs">Example-26-Common-Mistakes-With-Nested-if-Statements.cs</a></td><td></td></tr><tr><td>27</td><td>Common Mistakes With Nested if Statements</td><td><a href="Examples/Example-27-Common-Mistakes-With-Nested-if-Statements.cs">Example-27-Common-Mistakes-With-Nested-if-Statements.cs</a></td><td></td></tr><tr><td>28</td><td>Common Mistakes With Nested if Statements</td><td><a href="Examples/Example-28-Common-Mistakes-With-Nested-if-Statements.cs">Example-28-Common-Mistakes-With-Nested-if-Statements.cs</a></td><td></td></tr><tr><td>29</td><td>Common Mistakes With for loops</td><td><a href="Examples/Example-29-Common-Mistakes-With-for-loops.cs">Example-29-Common-Mistakes-With-for-loops.cs</a></td><td></td></tr><tr><td>30</td><td>Common Mistakes With for loops</td><td><a href="Examples/Example-30-Common-Mistakes-With-for-loops.cs">Example-30-Common-Mistakes-With-for-loops.cs</a></td><td></td></tr><tr><td>31</td><td>Common Mistakes With for loops</td><td><a href="Examples/Example-31-Common-Mistakes-With-for-loops.cs">Example-31-Common-Mistakes-With-for-loops.cs</a></td><td></td></tr><tr><td>32</td><td>Common Mistakes With for loops</td><td><a href="Examples/Example-32-Common-Mistakes-With-for-loops.cs">Example-32-Common-Mistakes-With-for-loops.cs</a></td><td></td></tr><tr><td>33</td><td>Common Mistakes With for loops</td><td><a href="Examples/Example-33-Common-Mistakes-With-for-loops.cs">Example-33-Common-Mistakes-With-for-loops.cs</a></td><td></td></tr><tr><td>34</td><td>Common Mistakes With for loops</td><td><a href="Examples/Example-34-Common-Mistakes-With-for-loops.cs">Example-34-Common-Mistakes-With-for-loops.cs</a></td><td></td></tr><tr><td>35</td><td>Common Mistakes With for loops</td><td><a href="Examples/Example-35-Common-Mistakes-With-for-loops.cs">Example-35-Common-Mistakes-With-for-loops.cs</a></td><td></td></tr><tr><td>36</td><td>Common Mistakes With for loops</td><td><a href="Examples/Example-36-Common-Mistakes-With-for-loops.cs">Example-36-Common-Mistakes-With-for-loops.cs</a></td><td></td></tr></tbody></table></div>
+    <section class="dnc" id="dnc"><h3>Does not compile</h3><h4>Mistakes shown on purpose (these do not compile)</h4>
+<p>These come from the book's "Common Mistakes" sections. They are wrong on purpose, so they are not in <code>Examples</code>. The compiler message is what Visual Studio or <code>dotnet build</code> really reports for each one.</p>
+<details class="bad"><summary>Common Mistakes with if and else Statements</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code><span class="k">if</span> (score = <span class="n">50</span>) <span class="c">// Error: Assigning 50 instead of comparing</span>
+{
+    <span class="t">Console</span>.<span class="t">WriteLine</span>(<span class="s">&quot;You scored 50.&quot;</span>);
+}</code></pre></div>
+<p>Compiler says:</p>
+<ul><li><code>CS0103</code>: The name 'score' does not exist in the current context</li></ul></details>
+<details class="bad"><summary>Common Mistakes With Nested if Statements</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code><span class="k">if</span> (age &gt; <span class="n">18</span>)
+{
+    <span class="k">int</span> adultAge = age; <span class="c">// Declared inside the block</span>
+}
+<span class="t">Console</span>.<span class="t">WriteLine</span>(adultAge); <span class="c">// Error: Variable is out of scope</span></code></pre></div>
+<p>Compiler says:</p>
+<ul><li><code>CS0103</code>: The name 'age' does not exist in the current context</li><li><code>CS0103</code>: The name 'adultAge' does not exist in the current context</li></ul></details>
+<h4>Syntax templates (placeholders, not real code)</h4>
+<p>The book uses words such as <code>condition</code> or <code>returnType</code> as stand-ins. They are shown here for reference.</p>
+<details class="bad"><summary>for Loop</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code><span class="k">for</span> (initialization; condition; increment) {
+    <span class="c">// Code to execute in each iteration</span>
+}</code></pre></div></details>
+<details class="bad"><summary>Nested Loops</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code><span class="c">// Outer loop</span>
+<span class="k">for</span> (initialization; condition; increment) {
+    <span class="c">// Inner loop</span>
+    <span class="k">for</span> (initialization; condition; increment) { 
+        <span class="c">// Code to execute in each iteration</span>
+    }
+}</code></pre></div></details>
+<details class="bad"><summary>while Loop</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code><span class="k">while</span> (condition) {
+    <span class="c">// Code to execute while the condition is true</span>
+}</code></pre></div></details>
+<details class="bad"><summary>The do-while Loop</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code><span class="k">do</span> {
+    <span class="c">// Code to execute</span>
+} <span class="k">while</span> (condition);</code></pre></div></details>
+<details class="bad"><summary>The switch-case Statement</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code><span class="k">switch</span> (variable)
+
+{
+    <span class="k">case</span> value1:
+        <span class="c">// Code for value1</span>
+        <span class="k">break</span>;
+
+    <span class="k">case</span> value2:
+        <span class="c">// Code for value2</span>
+        <span class="k">break</span>;
+
+    <span class="k">default</span>:
+        <span class="c">// Code if none of the cases match</span>
+        <span class="k">break</span>;
+}</code></pre></div></details></section>
+    <footer>Generated from this folder's <code>README.md</code> and <code>Does-Not-Compile.md</code>.</footer>
+  </main>
+</div>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById("theme");
+  function label() { btn.textContent = root.getAttribute("data-theme") === "dark" ? "Light mode" : "Dark mode"; }
+  label();
+  btn.addEventListener("click", function () {
+    var t = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", t); localStorage.setItem("theme", t); label();
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.classList.contains("copy")) return;
+    var code = e.target.parentNode.querySelector("code").innerText;
+    (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(function () { e.target.textContent = "Copied"; setTimeout(function () { e.target.textContent = "Copy"; }, 1200); },
+      function () { var r = document.createRange(); r.selectNodeContents(e.target.parentNode.querySelector("code")); getSelection().removeAllRanges(); getSelection().addRange(r); });
+  });
+  var q = document.getElementById("q");
+  q.addEventListener("input", function () {
+    var v = q.value.trim().toLowerCase();
+    document.querySelectorAll("table.ex tbody tr").forEach(function (tr) { tr.classList.toggle("hidden", v && tr.textContent.toLowerCase().indexOf(v) < 0); });
+  });
+  var links = [].slice.call(document.querySelectorAll("nav.side a[href^='#']"));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  function spy() {
+    var y = window.scrollY + 120, cur = 0;
+    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
+    links.forEach(function (a, i) { a.classList.toggle("on", i === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true }); spy();
+})();
+</script>
+</body>
+</html>
