@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- disabled on purpose: 'enable' produces 2 CS8622 warnings on correct
+         beginner event handlers, which reads as "I broke it" -->
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>DailyIntention</AssemblyName>
+    <RootNamespace>DailyIntention</RootNamespace>
+  </PropertyGroup>
+
+</Project>

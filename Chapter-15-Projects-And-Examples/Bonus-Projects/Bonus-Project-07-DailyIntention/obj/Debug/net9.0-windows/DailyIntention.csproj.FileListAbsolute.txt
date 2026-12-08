@@ -1,0 +1,16 @@
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-07-DailyIntention\bin\Debug\net9.0-windows\DailyIntention.exe
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-07-DailyIntention\bin\Debug\net9.0-windows\DailyIntention.deps.json
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-07-DailyIntention\bin\Debug\net9.0-windows\DailyIntention.runtimeconfig.json
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-07-DailyIntention\bin\Debug\net9.0-windows\DailyIntention.dll
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-07-DailyIntention\bin\Debug\net9.0-windows\DailyIntention.pdb
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-07-DailyIntention\obj\Debug\net9.0-windows\DailyIntention.GeneratedMSBuildEditorConfig.editorconfig
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-07-DailyIntention\obj\Debug\net9.0-windows\DailyIntention.AssemblyInfoInputs.cache
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-07-DailyIntention\obj\Debug\net9.0-windows\DailyIntention.AssemblyInfo.cs
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-07-DailyIntention\obj\Debug\net9.0-windows\DailyIntention.csproj.CoreCompileInputs.cache
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-07-DailyIntention\obj\Debug\net9.0-windows\DailyIntention.dll
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-07-DailyIntention\obj\Debug\net9.0-windows\refint\DailyIntention.dll
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-07-DailyIntention\obj\Debug\net9.0-windows\DailyIntention.pdb
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-07-DailyIntention\obj\Debug\net9.0-windows\DailyIntention.genruntimeconfig.cache
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-07-DailyIntention\obj\Debug\net9.0-windows\ref\DailyIntention.dll
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-07-DailyIntention\bin\Debug\net9.0-windows\DailyIntention.runtimeconfig.dev.json
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-07-DailyIntention\obj\Debug\net9.0-windows\DailyInt.EAD23103.Up2Date

@@ -1,0 +1,16 @@
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-08-AdhdDashboard\bin\Debug\net9.0-windows\AdhdDashboard.exe
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-08-AdhdDashboard\bin\Debug\net9.0-windows\AdhdDashboard.deps.json
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-08-AdhdDashboard\bin\Debug\net9.0-windows\AdhdDashboard.runtimeconfig.json
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-08-AdhdDashboard\bin\Debug\net9.0-windows\AdhdDashboard.dll
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-08-AdhdDashboard\bin\Debug\net9.0-windows\AdhdDashboard.pdb
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-08-AdhdDashboard\obj\Debug\net9.0-windows\AdhdDashboard.GeneratedMSBuildEditorConfig.editorconfig
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-08-AdhdDashboard\obj\Debug\net9.0-windows\AdhdDashboard.AssemblyInfoInputs.cache
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-08-AdhdDashboard\obj\Debug\net9.0-windows\AdhdDashboard.AssemblyInfo.cs
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-08-AdhdDashboard\obj\Debug\net9.0-windows\AdhdDashboard.csproj.CoreCompileInputs.cache
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-08-AdhdDashboard\obj\Debug\net9.0-windows\AdhdDashboard.dll
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-08-AdhdDashboard\obj\Debug\net9.0-windows\refint\AdhdDashboard.dll
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-08-AdhdDashboard\obj\Debug\net9.0-windows\AdhdDashboard.pdb
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-08-AdhdDashboard\obj\Debug\net9.0-windows\AdhdDashboard.genruntimeconfig.cache
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-08-AdhdDashboard\obj\Debug\net9.0-windows\ref\AdhdDashboard.dll
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-08-AdhdDashboard\bin\Debug\net9.0-windows\AdhdDashboard.runtimeconfig.dev.json
+C:\Projects\ebooks\Coding-C#\Csharp-Projects\Bonus-Projects\Source\Bonus-Project-08-AdhdDashboard\obj\Debug\net9.0-windows\AdhdDash.4EB96E8E.Up2Date
